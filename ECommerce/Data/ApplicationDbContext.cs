@@ -22,3 +22,4 @@ public class ApplicationDbContext : DbContext
             .HasPrecision(18, 2);
     }
 }
+
