@@ -1,49 +1,36 @@
 ﻿using ECommerce.Data;
 using ECommerce.Models;
-using ECommerce.Repositories;
 using Microsoft.EntityFrameworkCore;
 
-namespace YourProjectName.Repositories.Implementations;
+namespace ECommerce.Repositories;
 
-public class CategoryRepository 
+public class CategoryRepository(ApplicationDbContext dbcontext) : ICategoryRepository
 {
-    private readonly ApplicationDbContext _dbcontext;
-
-    public CategoryRepository(ApplicationDbContext dbcontext)
+    public async Task<IEnumerable<Category>> GetAllCategoriesAsync()
     {
-        _dbcontext = dbcontext;
+        return await dbcontext.Categories.ToListAsync();
     }
 
-    public async Task<IEnumerable<Category>> GetAllAsync()
+    public async Task<Category?> GetCategoryByIdAsync(int id)
     {
-        return await _dbcontext.Categories.ToListAsync();
+        return await dbcontext.Categories.FindAsync(id);
     }
 
-    public async Task<Category?> GetByIdAsync(int id)
+    public async Task<bool> AddAsync(Category category)
     {
-        return await _dbcontext.Categories.FirstOrDefaultAsync(c => c.Id == id);
+        await dbcontext.Categories.AddAsync(category);
+        return await dbcontext.SaveChangesAsync() > 0;
     }
 
-    public async Task<Category> AddAsync(Category category)
+    public async Task<bool> UpdateAsync(Category category)
     {
-        await _dbcontext.Categories.AddAsync(category);
-        return category;
+        dbcontext.Categories.Update(category);
+        return await dbcontext.SaveChangesAsync() > 0;
     }
 
-    public Task<Category> Update(Category category)
+    public async Task<bool> DeleteAsync(Category category)
     {
-        _dbcontext.Categories.Update(category);
-        return Task.FromResult(category);
-    }
-
-    public Task<Category> Delete(Category category)
-    {
-        _dbcontext.Categories.Remove(category);
-        return Task.FromResult(category);
-    }
-
-    public async Task SaveChangesAsync()
-    {
-        await _dbcontext.SaveChangesAsync();
-    }
+        dbcontext.Categories.Remove(category);
+        return await dbcontext.SaveChangesAsync() > 0;
+    }    
 }

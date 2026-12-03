@@ -2,46 +2,34 @@
 using ECommerce.Models;
 using Microsoft.EntityFrameworkCore;
 namespace ECommerce.Repositories;
-public class ProductRepository 
+public class ProductRepository (ApplicationDbContext dbcontext) : IProductRepository
 {
-    private readonly ApplicationDbContext _dbcontext;
-
-    public ProductRepository(ApplicationDbContext dbcontext)
+    public async Task<IEnumerable<Product>> GetAllProductsAsync()
     {
-        _dbcontext = dbcontext;
+        return await dbcontext.products.ToListAsync();
     }
 
-    public async Task<IEnumerable<Product>> GetAllAsync()
+    public async Task<Product?> GetProductByIdAsync(int id)
     {
-        return await _dbcontext.products.ToListAsync();
+        return await dbcontext.products.FindAsync(id);
     }
 
-    public async Task<Product?> GetByIdAsync(int id)
+    public async Task<bool> AddProductAsync(Product product)
     {
-        return await _dbcontext.products.FindAsync(id);
+        await dbcontext.products.AddAsync(product);
+        return await dbcontext.SaveChangesAsync() > 0;
     }
 
-    public async Task<Product> AddAsync(Product product)
+    public async Task<bool> UpdateProductAsync(Product product)
     {
-        await _dbcontext.products.AddAsync(product);
-        return product;
+        dbcontext.products.Update(product);
+        return await dbcontext.SaveChangesAsync() > 0;
     }
 
-    public Task<Product> Update(Product product)
+    public async Task<bool> DeleteProductAsync(Product product)
     {
-        _dbcontext.products.Update(product);
-        return Task.FromResult(product);
-    }
-
-    public Task<Product> Delete(Product product)
-    {
-        _dbcontext.products.Remove(product);
-        return Task.FromResult(product) ;
-    }
-
-    public async Task SaveChangesAsync()
-    {
-        await _dbcontext.SaveChangesAsync();
+        dbcontext.products.Remove(product);
+        return await dbcontext.SaveChangesAsync() > 0;
     }
 }
 
