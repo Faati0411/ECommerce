@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace YourProjectName.Repositories.Implementations;
 
-public class CategoryRepository : ICategoryRepository
+public class CategoryRepository 
 {
     private readonly ApplicationDbContext _dbcontext;
 
@@ -24,19 +24,22 @@ public class CategoryRepository : ICategoryRepository
         return await _dbcontext.Categories.FirstOrDefaultAsync(c => c.Id == id);
     }
 
-    public async Task AddAsync(Category category)
+    public async Task<Category> AddAsync(Category category)
     {
         await _dbcontext.Categories.AddAsync(category);
+        return category;
     }
 
-    public void Update(Category category)
+    public Task<Category> Update(Category category)
     {
         _dbcontext.Categories.Update(category);
+        return Task.FromResult(category);
     }
 
-    public void Delete(Category category)
+    public Task<Category> Delete(Category category)
     {
         _dbcontext.Categories.Remove(category);
+        return Task.FromResult(category);
     }
 
     public async Task SaveChangesAsync()
