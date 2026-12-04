@@ -11,8 +11,5 @@ public class Product: BaseEntity
 
         public int StockQuantity { get; set; }
 
-        public int CategoryId { get; set; }
-
-        public required Category Category { get; set; }
 }
 

@@ -9,7 +9,7 @@ public class ProductRepository (ApplicationDbContext dbcontext) : IProductReposi
         return await dbcontext.products.ToListAsync();
     }
 
-    public async Task<Product?> GetProductByIdAsync(int id)
+    public async Task<Product?> GetProductByIdAsync(Guid id)
     {
         return await dbcontext.products.FindAsync(id);
     }
@@ -30,6 +30,10 @@ public class ProductRepository (ApplicationDbContext dbcontext) : IProductReposi
     {
         dbcontext.products.Remove(product);
         return await dbcontext.SaveChangesAsync() > 0;
+    }
+    public async Task<bool> ProductExistsAsync(string productName)
+    {
+        return await dbcontext.products.AnyAsync(p => p.Name.ToLower() == productName.ToLower());
     }
 }
 

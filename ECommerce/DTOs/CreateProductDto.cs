@@ -1,6 +1,9 @@
-﻿namespace ECommerce.DTOs
+﻿namespace ECommerce.DTOs;
+public class CreateProductDto
 {
-    public class CreateProductDto
-    {
-    }
+    public required string Name { get; set; }
+    public required string Description { get; set; }
+    public decimal CostPrice { get; set; }
+    public decimal SellingPrice { get; set; }
+    public int StockQuantity { get; set; }
 }
