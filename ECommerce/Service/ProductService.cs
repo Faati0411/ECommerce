@@ -30,7 +30,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
             logger.LogInformation("Creating product entity for name: {ProductName}", createProductDto.Name);
             var product = new Product
             {
-                Id = 0, // This will be set by the database
+                Id = Guid.NewGuid(),
                 Name = createProductDto.Name,
                 Description = createProductDto.Description,
                 CreatedAt = DateTime.UtcNow,
@@ -62,7 +62,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
         }
     }
 
-    public async Task<ApiResponse<bool>> DeleteProductAsync(int id)
+    public async Task<ApiResponse<bool>> DeleteProductAsync(Guid id)
     {
         try
         {
@@ -101,7 +101,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
         }
     }
 
-    public async Task<ApiResponse<ProductDto>> GetProductAsync(int id)
+    public async Task<ApiResponse<ProductDto>> GetProductAsync(Guid id)
     {
         try
         {
@@ -178,7 +178,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
     }
 
 
-    public async Task<ApiResponse<bool>> UpdateProductAsync(int id, UpdateProductDto updateProductDto)
+    public async Task<ApiResponse<bool>> UpdateProductAsync(Guid id, UpdateProductDto updateProductDto)
     {
         try
         {
@@ -246,7 +246,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
             };
         }
     }
-    public async Task<ApiResponse<IEnumerable<ProductDto>>> GetProductsByCategoryIdAsync(int categoryId)
+    public async Task<ApiResponse<IEnumerable<ProductDto>>> GetProductsByCategoryIdAsync(Guid categoryId)
     {
         try
         {
@@ -257,7 +257,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
             {
                 Id = product.Id,
                 Name = product.Name,
-                Description = product.Description ?? string.Empty,
+                Description = product.Description,
                 CostPrice = product.CostPrice,
                 SellingPrice = product.SellingPrice,
                 StockQuantity = product.StockQuantity,

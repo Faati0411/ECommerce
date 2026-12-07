@@ -33,7 +33,7 @@ public class CategoryService(ICategoryRepository categoryRepository, ILogger<Cat
             logger.LogInformation("Creating category entity for name: {CategoryName}", createCategoryDto.CategoryName);
             var category = new Category
             {
-                Id = 0, // This will be set by the database
+                Id = Guid.NewGuid(),
                 Name = createCategoryDto.CategoryName,
                 Description = createCategoryDto.Description,
                 CreatedAt = DateTime.UtcNow
@@ -64,7 +64,7 @@ public class CategoryService(ICategoryRepository categoryRepository, ILogger<Cat
         }
     }
 
-    public async Task<ApiResponse<bool>> DeleteCategoryAsync(int id)
+    public async Task<ApiResponse<bool>> DeleteCategoryAsync(Guid id)
     {
         try
         {
@@ -103,7 +103,7 @@ public class CategoryService(ICategoryRepository categoryRepository, ILogger<Cat
         }
     }
 
-    public async Task<ApiResponse<CategoryDto>> GetCategoryAsync(int id)
+    public async Task<ApiResponse<CategoryDto>> GetCategoryAsync(Guid id)
     {
         try
         {
@@ -180,7 +180,7 @@ public class CategoryService(ICategoryRepository categoryRepository, ILogger<Cat
     }
 
 
-    public async Task<ApiResponse<bool>> UpdateCategoryAsync(int id, UpdateCategoryDto updateCategoryDto)
+    public async Task<ApiResponse<bool>> UpdateCategoryAsync(Guid id, UpdateCategoryDto updateCategoryDto)
     {
         try
         {
