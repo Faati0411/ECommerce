@@ -7,4 +7,5 @@ public class ProductDto
     public decimal CostPrice { get; set; }
     public decimal SellingPrice { get; set; }
     public int StockQuantity { get; set; }
+    public Guid CategoryId { get; set; }
 }

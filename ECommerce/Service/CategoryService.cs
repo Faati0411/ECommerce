@@ -4,6 +4,7 @@ using ECommerce.DTOs;
 using ECommerce.Responses;
 using Microsoft.Extensions.Logging;
 namespace ECommerce.Service;
+
 public class CategoryService(ICategoryRepository categoryRepository, ILogger<CategoryService> logger) : ICategoryService
 {
     public async Task<ApiResponse<bool>> CreateCategoryAsync(CreateCategoryDto createCategoryDto)
@@ -12,8 +13,8 @@ public class CategoryService(ICategoryRepository categoryRepository, ILogger<Cat
         {
             logger.LogInformation("Creating a new category with name: {CategoryName}", createCategoryDto.CategoryName);
             var categories = await categoryRepository.GetAllCategoriesAsync();
-            var CategoryExists = categories.Any(c =>string.Equals(
-                c.Name, 
+            var CategoryExists = categories.Any(c => string.Equals(
+                c.Name,
                 createCategoryDto.CategoryName,
                StringComparison.OrdinalIgnoreCase));
 
@@ -35,7 +36,7 @@ public class CategoryService(ICategoryRepository categoryRepository, ILogger<Cat
                 Id = Guid.NewGuid(),
                 Name = createCategoryDto.CategoryName,
                 Description = createCategoryDto.Description,
-                CreatedAt= DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow
             };
 
             logger.LogInformation("Adding category to repository: {CategoryName}", createCategoryDto.CategoryName);

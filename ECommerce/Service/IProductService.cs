@@ -12,6 +12,7 @@ namespace ECommerce.Service;
     Task<ApiResponse<bool>> UpdateProductAsync(Guid id, UpdateProductDto updateProductDto);
     Task<ApiResponse<bool>> DeleteProductAsync(Guid id);
     Task<ApiResponse<bool>> ProductExistsAsync(string productName);
+    Task<ApiResponse<IEnumerable<ProductDto>>> GetProductsByCategoryIdAsync(Guid categoryId);
 
 }
 

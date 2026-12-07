@@ -10,5 +10,6 @@ public interface IProductRepository
     Task<bool> UpdateProductAsync(Product product);
     Task<bool> DeleteProductAsync(Product product);
     Task<bool> ProductExistsAsync(string productName);
+    Task<IEnumerable<Product>> GetProductsByCategoryIdAsync(Guid categoryId);
 
 }

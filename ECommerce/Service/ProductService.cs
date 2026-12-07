@@ -5,14 +5,13 @@ using ECommerce.Responses;
 using Microsoft.Extensions.Logging;
 namespace ECommerce.Service;
 
-public class ProductService(IProductRepository productRepository, ICategoryRepository categoryRepository, ILogger<ProductService> logger) : IProductService
+public class ProductService(IProductRepository productRepository, ILogger<ProductService> logger) : IProductService
 {
     public async Task<ApiResponse<bool>> CreateProductAsync(CreateProductDto createProductDto)
     {
         try
         {
             logger.LogInformation("Creating a new product with name: {ProductName}", createProductDto.Name);
-            var categories = await categoryRepository.GetAllCategoriesAsync();
             var ProductExists = await productRepository.ProductExistsAsync(createProductDto.Name);
 
             logger.LogInformation("Product exists check for name {ProductName}: {Exists}", createProductDto.Name, ProductExists);
@@ -21,6 +20,7 @@ public class ProductService(IProductRepository productRepository, ICategoryRepos
                 logger.LogWarning("Product with name {ProductName} already exists.", createProductDto.Name);
                 return new ApiResponse<bool>
                 {
+
                     Success = false,
                     Message = "Product already exists.",
                     Data = false
@@ -33,7 +33,8 @@ public class ProductService(IProductRepository productRepository, ICategoryRepos
                 Id = Guid.NewGuid(),
                 Name = createProductDto.Name,
                 Description = createProductDto.Description,
-                CreatedAt = DateTime.UtcNow
+                CreatedAt = DateTime.UtcNow,
+                
             };
 
             logger.LogInformation("Adding product to repository: {ProductName}", createProductDto.Name);
@@ -133,7 +134,7 @@ public class ProductService(IProductRepository productRepository, ICategoryRepos
         catch (Exception ex)
         {
             logger.LogError(ex, "An error occurred while retrieving the product with ID: {ProductId}", id);
-            return new ApiResponse<ProductDto       >
+            return new ApiResponse<ProductDto>
             {
                 Success = false,
                 Message = "An error occurred while retrieving the product.",
@@ -242,6 +243,42 @@ public class ProductService(IProductRepository productRepository, ICategoryRepos
                 Success = false,
                 Message = "An error occurred while checking if the product exists.",
                 Data = false
+            };
+        }
+    }
+    public async Task<ApiResponse<IEnumerable<ProductDto>>> GetProductsByCategoryIdAsync(Guid categoryId)
+    {
+        try
+        {
+            logger.LogInformation("Retrieving products for category ID: {CategoryId}", categoryId);
+            var products = await productRepository.GetProductsByCategoryIdAsync(categoryId);
+            logger.LogInformation("Mapping products to ProductDto for category ID: {CategoryId}", categoryId);
+            var productDtos = products.Select(product => new ProductDto
+            {
+                Id = product.Id,
+                Name = product.Name,
+                Description = product.Description ?? string.Empty,
+                CostPrice = product.CostPrice,
+                SellingPrice = product.SellingPrice,
+                StockQuantity = product.StockQuantity,
+                CategoryId = product.CategoryId
+            }).ToList();
+            logger.LogInformation("Products retrieved and mapped successfully for category ID: {CategoryId}. Count: {Count}", categoryId, productDtos.Count());
+            return new ApiResponse<IEnumerable<ProductDto>>
+            {
+                Success = true,
+                Message = "Products retrieved successfully.",
+                Data = productDtos
+            };
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "An error occurred while retrieving products for category ID: {CategoryId}", categoryId);
+            return new ApiResponse<IEnumerable<ProductDto>>
+            {
+                Success = false,
+                Message = "An error occurred while retrieving the products.",
+                Data = null
             };
         }
     }

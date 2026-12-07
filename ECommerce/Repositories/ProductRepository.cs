@@ -35,5 +35,9 @@ public class ProductRepository (ApplicationDbContext dbcontext) : IProductReposi
     {
         return await dbcontext.products.AnyAsync(p => p.Name.ToLower() == productName.ToLower());
     }
+    public async Task<IEnumerable<Product>> GetProductsByCategoryIdAsync(Guid categoryId)
+    {
+        return await dbcontext.products.Where(p => p.CategoryId == categoryId).ToListAsync();
+    }
 }
 

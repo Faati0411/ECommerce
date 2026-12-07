@@ -10,6 +10,7 @@ public class Product: BaseEntity
         public decimal SellingPrice { get; set; }
 
         public int StockQuantity { get; set; }
+        public Guid CategoryId { get; set; }
 
 }
 
