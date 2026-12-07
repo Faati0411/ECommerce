@@ -11,12 +11,12 @@ public class CategoryRepository(ApplicationDbContext dbcontext) : ICategoryRepos
         return await dbcontext.Categories.ToListAsync();
     }
 
-    public async Task<Category?> GetCategoryByIdAsync(Guid id)
+    public async Task<Category?> GetCategoryByIdAsync(int id)
     {
         return await dbcontext.Categories.FindAsync(id);
     }
 
-    public async Task<bool> CategoryExistsAsync(string categoryName, Guid? excludeId = null)
+    public async Task<bool> CategoryExistsAsync(string categoryName, int? excludeId = null)
     {
         return await dbcontext.Categories.AnyAsync(c => c.Name.ToLower() == categoryName.ToLower() && (!excludeId.HasValue || c.Id != excludeId.Value));
     }

@@ -9,7 +9,7 @@ public class ProductRepository (ApplicationDbContext dbcontext) : IProductReposi
         return await dbcontext.products.ToListAsync();
     }
 
-    public async Task<Product?> GetProductByIdAsync(Guid id)
+    public async Task<Product?> GetProductByIdAsync(int id)
     {
         return await dbcontext.products.FindAsync(id);
     }
@@ -35,7 +35,7 @@ public class ProductRepository (ApplicationDbContext dbcontext) : IProductReposi
     {
         return await dbcontext.products.AnyAsync(p => p.Name.ToLower() == productName.ToLower());
     }
-    public async Task<IEnumerable<Product>> GetProductsByCategoryIdAsync(Guid categoryId)
+    public async Task<IEnumerable<Product>> GetProductsByCategoryIdAsync(int categoryId)
     {
         return await dbcontext.products.Where(p => p.CategoryId == categoryId).ToListAsync();
     }

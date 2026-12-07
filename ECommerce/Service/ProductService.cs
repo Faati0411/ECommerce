@@ -30,7 +30,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
             logger.LogInformation("Creating product entity for name: {ProductName}", createProductDto.Name);
             var product = new Product
             {
-                Id = Guid.NewGuid(),
+                Id = 0, // This will be set by the database
                 Name = createProductDto.Name,
                 Description = createProductDto.Description,
                 CreatedAt = DateTime.UtcNow,
@@ -62,7 +62,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
         }
     }
 
-    public async Task<ApiResponse<bool>> DeleteProductAsync(Guid id)
+    public async Task<ApiResponse<bool>> DeleteProductAsync(int id)
     {
         try
         {
@@ -101,7 +101,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
         }
     }
 
-    public async Task<ApiResponse<ProductDto>> GetProductAsync(Guid id)
+    public async Task<ApiResponse<ProductDto>> GetProductAsync(int id)
     {
         try
         {
@@ -178,12 +178,12 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
     }
 
 
-    public async Task<ApiResponse<bool>> UpdateProductAsync(Guid id, UpdateProductDto updateProductDto)
+    public async Task<ApiResponse<bool>> UpdateProductAsync(int id, UpdateProductDto updateProductDto)
     {
         try
         {
             logger.LogInformation("Attempting to update product with ID: {ProductId}", id);
-            var product = await productRepository.GetProductByIdAsync(id);
+            var product = await productRepository.GetProductByIdAsync( id);
             logger.LogInformation("Retrieved product for update with ID: {ProductId}", id);
             if (product == null)
             {
@@ -246,7 +246,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
             };
         }
     }
-    public async Task<ApiResponse<IEnumerable<ProductDto>>> GetProductsByCategoryIdAsync(Guid categoryId)
+    public async Task<ApiResponse<IEnumerable<ProductDto>>> GetProductsByCategoryIdAsync(int categoryId)
     {
         try
         {
