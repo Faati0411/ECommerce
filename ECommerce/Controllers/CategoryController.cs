@@ -1,67 +1,65 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using ECommerce.DTOs;
-using ECommerce.Responses;
+﻿using ECommerce.DTOs;
 using ECommerce.Service;
+using Microsoft.AspNetCore.Mvc;
 
-namespace ECommerce.Controllers
+namespace ECommerce.Controllers;
+
+[Route("api/[controller]")]
+[ApiController]
+public class CategoryController(ICategoryService categoryService) : ControllerBase
 {
-    [Route("api/[controller]")]
-    [ApiController]
-    public class CategoryController(ICategoryService categoryService) : ControllerBase
+    [HttpGet]
+    public async Task<IActionResult> ListCategories()
     {
-        [HttpGet]
-        public async Task<IActionResult> ListCategories()
-        {
-            var response = await categoryService.ListCategoriesAsync();
+        var response = await categoryService.ListCategoriesAsync();
 
-            if (!response.Success)
-                return BadRequest(response);
+        if (!response.Success)
+            return BadRequest(response);
 
-            return Ok(response);
-        }
+        return Ok(response);
+    }
 
-        [HttpGet("{id:guid}")]
-        public async Task<IActionResult> GetCategory(Guid id)
-        {
-            var response = await categoryService.GetCategoryAsync(id);
+    [HttpGet("{id:guid}")]
+    public async Task<IActionResult> GetCategory(Guid id)
+    {
+        var response = await categoryService.GetCategoryAsync(id);
 
-            if (!response.Success)
-                return NotFound(response);
+        if (!response.Success)
+            return NotFound(response);
 
-            return Ok(response);
-        }
+        return Ok(response);
+    }
 
-        [HttpPost]
-        public async Task<IActionResult> CreateCategory(
-            [FromBody] CreateCategoryDto createCategoryDto)
-        {
-            var response = await categoryService.CreateCategoryAsync(createCategoryDto);
+    [HttpPost]
+    public async Task<IActionResult> CreateCategory(
+        [FromBody] CreateCategoryDto createCategoryDto)
+    {
+        var response = await categoryService.CreateCategoryAsync(createCategoryDto);
 
-            return Ok(response);
-        }
+        return Ok(response);
+    }
 
-        [HttpPut("{id:guid}")]
-        public async Task<IActionResult> UpdateCategory(Guid id,[FromBody] UpdateCategoryDto updateCategoryDto)
-        {
-            var response = await categoryService.UpdateCategoryAsync(id, updateCategoryDto);
-            return Ok(response);
-        }
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> UpdateCategory(Guid id, [FromBody] UpdateCategoryDto updateCategoryDto)
+    {
+        var response = await categoryService.UpdateCategoryAsync(id, updateCategoryDto);
+        return Ok(response);
+    }
 
-        [HttpDelete("{id:guid}")]
-        public async Task<IActionResult> DeleteCategory(Guid id)
-        {
-            var response = await categoryService.DeleteCategoryAsync(id);
+    [HttpDelete("{id:guid}")]
+    public async Task<IActionResult> DeleteCategory(Guid id)
+    {
+        var response = await categoryService.DeleteCategoryAsync(id);
 
-            
-            return Ok(response);
-        }
 
-        [HttpGet("exists/{categoryName}")]
-        public async Task<IActionResult> CategoryExists(string categoryName)
-        {
-            var response = await categoryService.CategoryExistsAsync(categoryName);
+        return Ok(response);
+    }
 
-            return Ok(response);
-        }
+    [HttpGet("exists/{categoryName}")]
+    public async Task<IActionResult> CategoryExists(string categoryName)
+    {
+        var response = await categoryService.CategoryExistsAsync(categoryName);
+
+        return Ok(response);
     }
 }

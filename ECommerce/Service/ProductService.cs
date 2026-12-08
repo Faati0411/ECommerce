@@ -34,6 +34,10 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
                 Name = createProductDto.Name,
                 Description = createProductDto.Description,
                 CreatedAt = DateTime.UtcNow,
+                CategoryId = createProductDto.CategoryId,
+                CostPrice= createProductDto.CostPrice,
+                SellingPrice = createProductDto.SellingPrice,
+                StockQuantity = createProductDto.StockQuantity
                 
             };
 
@@ -50,7 +54,7 @@ public class ProductService(IProductRepository productRepository, ILogger<Produc
             };
         }
         catch (Exception ex)
-        {
+      {
             logger.LogError(ex, "An error occurred while creating the product: {ProductName}", createProductDto.Name);
             return new ApiResponse<bool>
             {
