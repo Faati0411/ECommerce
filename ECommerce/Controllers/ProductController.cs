@@ -19,41 +19,28 @@ public class ProductController(IProductService productService) : ControllerBase
         public async Task<IActionResult> GetProduct(Guid id)
         {
             var response = await productService.GetProductAsync(id);
-
-            if (response == null)
-                return NotFound("Product not found.");
-
             return Ok(response);
         }
 
         [HttpPost]
-        public async Task<IActionResult> CreateProduct(
-            [FromBody] CreateProductDto productDto)
+        public async Task<IActionResult> CreateProduct([FromBody] CreateProductDto productDto)
         {
             var product = await productService.CreateProductAsync(productDto);
             return Ok(product);
         }
 
         [HttpPut("{id:guid}")]
-        public async Task<IActionResult> UpdateProduct(
-            Guid id,
-            [FromBody] UpdateProductDto productDto)
+        public async Task<IActionResult> UpdateProduct(Guid id, [FromBody] UpdateProductDto productDto)
         {
             var response = await productService.UpdateProductAsync(id, productDto);
 
-            if (response == null)
-                return NotFound("Product not found.");
-
-            return Ok(response);
+          return Ok(response);
         }
 
         [HttpDelete("{id:guid}")]
         public async Task<IActionResult> DeleteProduct(Guid id)
         {
             var response = await productService.DeleteProductAsync(id);
-
-            if (!response.Success)
-                return BadRequest("Failed to delete product.");
 
             return NoContent();
         }

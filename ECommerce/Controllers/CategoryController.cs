@@ -37,22 +37,13 @@ namespace ECommerce.Controllers
         {
             var response = await categoryService.CreateCategoryAsync(createCategoryDto);
 
-            if (!response.Success)
-                return BadRequest(response);
-
             return Ok(response);
         }
 
         [HttpPut("{id:guid}")]
-        public async Task<IActionResult> UpdateCategory(
-            Guid id,
-            [FromBody] UpdateCategoryDto updateCategoryDto)
+        public async Task<IActionResult> UpdateCategory(Guid id,[FromBody] UpdateCategoryDto updateCategoryDto)
         {
             var response = await categoryService.UpdateCategoryAsync(id, updateCategoryDto);
-
-            if (!response.Success)
-                return BadRequest(response);
-
             return Ok(response);
         }
 
@@ -61,9 +52,7 @@ namespace ECommerce.Controllers
         {
             var response = await categoryService.DeleteCategoryAsync(id);
 
-            if (!response.Success)
-                return BadRequest(response);
-
+            
             return Ok(response);
         }
 
@@ -71,9 +60,6 @@ namespace ECommerce.Controllers
         public async Task<IActionResult> CategoryExists(string categoryName)
         {
             var response = await categoryService.CategoryExistsAsync(categoryName);
-
-            if (!response.Success)
-                return BadRequest(response);
 
             return Ok(response);
         }
